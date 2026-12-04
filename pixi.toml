@@ -1,0 +1,36 @@
+[workspace]
+name = "pid00026-261023-update"
+authors = ["jamiekaj <jamie.norris@gmail.com>"]
+channels = ["conda-forge", "bioconda"]
+platforms = ["linux-64"]
+version = "0.1.0"
+
+[tasks]
+dry-run = "snakemake -n -p"
+pipeline = "snakemake --cores $SLURM_CPUS_PER_TASK --rerun-incomplete -p"
+check-env = "Rscript scripts/check_env.R"
+
+[dependencies]
+python = "3.12.*"
+snakemake = ">=8.20,<10"
+r-base = "4.4.*"
+bioconductor-deseq2 = "*"
+bioconductor-biocparallel = "*"
+bioconductor-complexheatmap = "*"
+r-circlize = "*"
+r-dplyr = "*"
+r-ggplot2 = "*"
+r-ggrepel = "*"
+r-scales = "*"
+r-pheatmap = "*"
+r-readxl = "*"
+r-openxlsx = "*"
+r-svglite = "*"
+r-ragg = "*"          # PNGs without Cairo (Cairo fails to load inside the jobs)
+r-plotly = "*"
+r-htmlwidgets = "*"
+r-eulerr = "*"
+r-upsetr = "*"
+r-gprofiler2 = "*"
+bioconductor-fgsea = "*"
+pandoc = "*"
